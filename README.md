@@ -2,6 +2,12 @@
 
 Fast browser FPS (Krunker-style genre, original game). Three.js client + authoritative Node server.
 
+![STRYKR Arena gameplay: dropping into the snow arena](docs/screenshots/gameplay.jpg)
+
+| Hero select | |
+|---|---|
+| ![Main menu with the hero Volt](docs/screenshots/menu.jpg) | Pick a hero, jump into a match, or start **Solo / Duo / Squad** royale on Ember Isle. Private rooms, armory, ranks and clans are all in the menu. |
+
 ## Run
 
 ```bash
