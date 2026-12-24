@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRYKR Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <!-- In-game HUD -->
+    <div id="hud" hidden>
+      <div id="scope"><div class="scope-h"></div><div class="scope-v"></div></div>
+      <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
+      <div id="dmgnums"></div>
+      <div id="vignette"></div>
+      <div id="dmg-indicator"><div></div></div>
+      <div id="stats"></div>
+      <div id="timer"></div>
+      <div id="zone"></div>
+      <div id="teamscore" hidden><span class="t0"><b>VOLT</b> <em id="ts0">0</em></span><span class="lim" id="tslim"></span><span class="t1"><em id="ts1">0</em> <b>SURGE</b></span></div>
+      <div id="ffascore" hidden></div>
+      <div id="objective" hidden></div>
+      <div id="powerups"></div>
+      <div id="xpfeed"></div>
+      <div id="levelup" hidden></div>
+      <div id="toast"></div>
+      <div id="chat"><div id="chat-log"></div><input id="chat-input" maxlength="120" placeholder="Say something… (Enter to send, Esc to cancel)" autocomplete="off" hidden /></div>
+      <canvas id="minimap" width="170" height="170"></canvas>
+      <div id="killfeed"></div>
+      <div id="teamfeed"></div>
+      <div id="liveboard">
+        <div class="lb-tabs"><span data-tab="match" class="on">MATCH</span><span data-tab="global">GLOBAL</span><span data-tab="clans">CLANS</span><i>L</i></div>
+        <div id="lb-body"></div>
+        <div id="lb-foot"></div>
+      </div>
+      <div id="protect" hidden>SPAWN PROTECTION</div>
+      <div id="health"><div id="health-bar"><div id="health-fill"></div></div><span id="health-num">100</span></div>
+      <div id="weapons"></div>
+      <div id="ammo"><span id="weapon-name">VOLT AR</span><div><span id="ammo-num">30</span><span id="ammo-max">/ 30</span></div><div id="reloading">RELOADING</div></div>
+      <div id="streak"></div>
+      <div id="death" hidden>
+        <div class="death-title">ELIMINATED</div>
+        <div id="death-by"></div>
+        <div id="death-detail"></div>
+        <div id="death-timer"></div>
+        <div class="ad-slot" data-size="728x90"></div>
+      </div>
+      <div id="touch" hidden>
+        <div id="stick"><div id="knob"></div></div>
+        <div class="tbtns">
+          <button data-btn="fire" class="tb big">FIRE</button>
+          <button data-btn="aim" class="tb">AIM</button>
+          <button data-btn="jump" class="tb">JUMP</button>
+          <button data-btn="crouch" class="tb">SLIDE</button>
+          <button data-btn="reload" class="tb">R</button>
+          <button data-btn="swap" class="tb">⇄</button>
+        </div>
+        <button id="pause-btn" class="tb">❚❚</button>
+      </div>
+    </div>
+
+    <div id="scoreboard" hidden>
+      <h2>SCOREBOARD</h2>
+      <table><thead><tr><th>#</th><th>Player</th><th>K</th><th>D</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div id="match-end" hidden>
+      <div class="end-title">MATCH OVER</div>
+      <div id="end-winner"></div>
+      <table id="summary"><thead><tr><th>Player</th><th>K</th><th>D</th><th>Acc</th><th>HS</th><th>Longest</th><th>Dmg</th></tr></thead><tbody></tbody></table>
+      <div id="vote"><div class="vote-title">VOTE NEXT · press 1 / 2 / 3</div><div id="vote-opts"></div></div>
+      <div id="end-next"></div>
+    </div>
+
+    <!-- Main / pause menu -->
+    <div id="menu">
+      <div class="menu-card">
+        <div class="logo"><span class="bolt">⚡</span>STRYKR<span class="logo-sub">ARENA</span></div>
+        <p class="tag">Anime hero FPS · 3 maps · 4 modes · private rooms</p>
+        <div id="profile" hidden>
+          <div class="prof-top"><span id="prof-level">LV 1</span><span id="prof-stats"></span></div>
+          <div class="xpbar"><div id="prof-xp"></div></div>
+        </div>
+        <label>Name<input id="name" maxlength="16" placeholder="Guest" autocomplete="off" /></label>
+        <button id="play">PLAY ARENA</button>
+        <div class="royale-title">⚡ STRYKR ROYALE · EMBER ISLE</div>
+        <div id="royale-row">
+          <button data-size="1">SOLO<small>32 players</small></button>
+          <button data-size="2">DUO<small>16 duos</small></button>
+          <button data-size="4">SQUAD<small>8 squads</small></button>
+        </div>
+        <div id="room-info" hidden></div>
+        <div class="row">
+          <button id="open-rooms" class="ghost">🌐 ROOMS</button>
+          <button id="open-create" class="ghost">＋ PRIVATE ROOM</button>
+          <button id="open-armory" class="ghost">🎨 ARMORY</button>
+          <button id="open-hero" class="ghost">🦸 HERO</button>
+        </div>
+        <div id="challenges" hidden><div class="ch-title">DAILY CHALLENGES</div><div id="ch-list"></div></div>
+        <div class="row">
+          <button id="open-settings" class="ghost">⚙ SETTINGS</button>
+          <button id="open-leaderboard" class="ghost">🏆 RANKS</button>
+          <button id="open-clan" class="ghost">👥 CLAN</button>
+          <button id="premium" class="ghost">⚡ STRYKR+</button>
+        </div>
+        <div class="controls">
+          <b>WASD</b> move · <b>Space</b> jump (hold to bhop) · <b>Shift/C</b> crouch &amp; slide<br />
+          <b>LMB</b> fire · <b>RMB</b> aim · <b>R</b> reload · <b>1-4 / wheel / Q</b> weapons · <b>Tab</b> scores · <b>Enter</b> chat · <b>Y</b> team chat · <b>L</b> live board<br />
+          Controller and touch supported · glowing pads launch you onto rooftops · shoot red barrels
+        </div>
+        <div id="sponsor-list" hidden></div>
+        <div id="status"></div>
+      </div>
+      <div id="hero-stage">
+        <canvas id="hero-canvas"></canvas>
+        <div id="hero-name"></div>
+        <div id="hero-role"></div>
+        <button id="hero-change" class="ghost small">CHANGE HERO</button>
+      </div>
+      <div class="ad-slot" data-size="300x250"></div>
+    </div>
+
+    <div id="settings-modal" class="modal" hidden>
+      <div class="menu-card">
+        <h2>SETTINGS</h2>
+        <label>Field of view <span id="v-fov"></span><input id="s-fov" type="range" min="75" max="115" step="1" /></label>
+        <label>Mouse sensitivity <span id="v-sens"></span><input id="s-sens" type="range" min="0.2" max="3" step="0.05" /></label>
+        <label>Aim (ADS) sensitivity multiplier <span id="v-adsSens"></span><input id="s-adsSens" type="range" min="0.4" max="1.5" step="0.05" /></label>
+        <label>Crosshair colour
+          <select id="s-crosshairColor">
+            <option value="#ffd400">Volt yellow</option><option value="#29e3ff">Cyan</option>
+            <option value="#5dff6e">Green</option><option value="#ff3d9a">Pink</option><option value="#ffffff">White</option>
+          </select>
+        </label>
+        <label>Crosshair gap <span id="v-crosshairGap"></span><input id="s-crosshairGap" type="range" min="1" max="14" step="1" /></label>
+        <label>Graphics
+          <select id="s-quality"><option value="ultra">Ultra (everything, 4K shadows)</option><option value="high">High (AO, bloom, SMAA)</option><option value="medium">Medium (bloom, FXAA)</option><option value="low">Low (fastest)</option></select>
+        </label>
+        <label>Volume <span id="v-volume"></span><input id="s-volume" type="range" min="0" max="1" step="0.05" /></label>
+        <label class="check"><input id="s-showFps" type="checkbox" /> Show FPS &amp; ping</label>
+        <label class="check"><input id="s-showChat" type="checkbox" /> Show player chat</label>
+        <button id="settings-close">DONE</button>
+      </div>
+    </div>
+
+    <div id="rooms-modal" class="modal" hidden>
+      <div class="menu-card wide">
+        <h2>ROOMS</h2>
+        <table id="rooms-table"><thead><tr><th>Room</th><th>Map</th><th>Mode</th><th>Players</th><th></th></tr></thead><tbody></tbody></table>
+        <label>Have an invite code?<div class="row"><input id="room-code" maxlength="6" placeholder="ABC123" /><button id="room-code-join" class="ghost">JOIN</button></div></label>
+        <button id="rooms-close">CLOSE</button>
+      </div>
+    </div>
+
+    <div id="create-modal" class="modal" hidden>
+      <div class="menu-card">
+        <h2>PRIVATE ROOM</h2>
+        <p class="muted">Play with friends or your viewers — you get an invite link to share.</p>
+        <label>Map<select id="cr-map"><option value="downtown">Downtown (big city)</option><option value="docks">Docks (3-lane harbour)</option><option value="whiteout">Whiteout Station (snow base)</option></select></label>
+        <label>Mode<select id="cr-mode"><option value="ffa">Free-for-all</option><option value="tdm">Team Deathmatch</option><option value="hardpoint">Hardpoint</option><option value="gungame">Gun Game</option><option value="royale">STRYKR Royale (Ember Isle)</option></select></label>
+        <label>Royale squad size<select id="cr-size"><option value="1">Solo</option><option value="2">Duo</option><option value="4" selected>Squad (4)</option></select></label>
+        <label class="check"><input id="cr-bots" type="checkbox" checked /> Fill empty slots with bots</label>
+        <button id="cr-go">CREATE &amp; PLAY</button>
+        <button id="create-close" class="ghost">CANCEL</button>
+      </div>
+    </div>
+
+    <div id="hero-modal" class="modal" hidden>
+      <div class="menu-card wide">
+        <h2>CHOOSE YOUR HERO</h2>
+        <div id="hero-grid"></div>
+        <button id="hero-close">DONE</button>
+      </div>
+    </div>
+
+    <div id="armory-modal" class="modal" hidden>
+      <div class="menu-card wide">
+        <h2>ARMORY · WEAPON CAMOS</h2>
+        <p class="muted">Level up to unlock camos. Everyone in the match sees your camo.</p>
+        <div id="camo-grid"></div>
+        <button id="armory-close">DONE</button>
+      </div>
+    </div>
+
+    <div id="leaderboard-modal" class="modal" hidden>
+      <div class="menu-card wide">
+        <h2>LEADERBOARD</h2>
+        <div class="tabs"><button data-by="xp" class="ghost on">XP</button><button data-by="kills" class="ghost">KILLS</button><button data-by="wins" class="ghost">WINS</button><button data-by="clans" class="ghost">CLANS</button></div>
+        <table id="lb"><thead></thead><tbody></tbody></table>
+        <div class="muted">Updates live while open.</div>
+        <button id="leaderboard-close">CLOSE</button>
+      </div>
+    </div>
+
+    <div id="clan-modal" class="modal" hidden>
+      <div class="menu-card wide">
+        <h2>CLAN</h2>
+        <div id="clan-none">
+          <p class="muted">Clans are permanent teams: your tag shows on your name, clanmates get live alerts when you score or go down, you get team chat (Y), and clans compete on the clan leaderboard.</p>
+          <label>Create a clan
+            <div class="row"><input id="clan-tag" maxlength="5" placeholder="TAG" class="tag-input" /><input id="clan-name" maxlength="24" placeholder="Clan name" /></div>
+          </label>
+          <button id="clan-create">CREATE CLAN</button>
+          <label>…or join with an invite code
+            <div class="row"><input id="clan-code" maxlength="6" placeholder="ABC123" /><button id="clan-join" class="ghost">JOIN</button></div>
+          </label>
+        </div>
+        <div id="clan-mine" hidden>
+          <div class="clan-head"><span id="clan-title"></span><span id="clan-rank"></span></div>
+          <div class="clan-code">Invite code <b id="clan-code-val"></b> <button id="clan-copy" class="ghost small">COPY</button></div>
+          <div id="clan-stats" class="muted"></div>
+          <ul id="clan-members"></ul>
+          <button id="clan-leave" class="ghost">LEAVE CLAN</button>
+        </div>
+        <div id="clan-msg"></div>
+        <button id="clan-close">CLOSE</button>
+      </div>
+    </div>
+
+    <div id="premium-modal" class="modal" hidden>
+      <div class="menu-card">
+        <h2>STRYKR+</h2>
+        <ul>
+          <li>No banner or video ads</li>
+          <li>Monthly cosmetic drop + currency stipend</li>
+          <li>Private matches &amp; custom lobbies</li>
+          <li>Name colour + supporter badge</li>
+        </ul>
+        <p class="muted">City billboards are sponsor placements and stay for everyone. Payments aren't wired up yet — this is where the checkout (Paddle / Xsolla / Stripe) will open.</p>
+        <button id="premium-close">CLOSE</button>
+      </div>
+    </div>
+
+    <script type="module" src="/client/main.ts"></script>
+  </body>
+</html>

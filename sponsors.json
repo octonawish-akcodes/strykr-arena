@@ -1,0 +1,37 @@
+{
+  "rotationSeconds": 15,
+  "campaigns": [
+    {
+      "id": "house-advertise",
+      "advertiser": "STRYKR Arena (house ad)",
+      "creatives": {
+        "billboard": "/sponsors/advertise-16x9.svg",
+        "banner": "/sponsors/advertise-4x1.svg"
+      },
+      "weight": 2,
+      "slots": "*",
+      "start": null,
+      "end": null
+    },
+    {
+      "id": "house-strykr-plus",
+      "advertiser": "STRYKR+ (house ad)",
+      "creatives": {
+        "billboard": "/sponsors/strykr-plus-16x9.svg",
+        "banner": "/sponsors/strykr-plus-4x1.svg"
+      },
+      "weight": 1,
+      "slots": "*"
+    },
+    {
+      "id": "house-youtube",
+      "advertiser": "STRYKR GAMING (house ad)",
+      "creatives": {
+        "billboard": "/sponsors/strykr-gaming-16x9.svg",
+        "banner": "/sponsors/strykr-gaming-4x1.svg"
+      },
+      "weight": 1,
+      "slots": ["office-roof", "warehouse-roof", "plaza-kiosk", "wall-north", "wall-south", "street-north", "street-south"]
+    }
+  ]
+}

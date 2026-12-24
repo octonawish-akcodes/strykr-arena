@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsor Dashboard</title>
+  <style>
+    :root { --bg: #0b0f1a; --panel: #131a2b; --line: #222c44; --text: #eef2ff; --muted: #8a93b2; --volt: #ffd400; --cyan: #29e3ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; padding: 24px 16px; }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 26px; } h1 span { color: var(--volt); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .kpi b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+    .kpi span { color: var(--muted); font-size: 13px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; overflow-x: auto; }
+    .card h2 { margin: 0 0 2px; font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 500; font-size: 13px; }
+    td.num, th.num { text-align: right; }
+    .bar { height: 6px; background: var(--cyan); border-radius: 3px; min-width: 2px; }
+    #err { color: #ff6b7a; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>⚡ STRYKR Arena · <span>Sponsor dashboard</span></h1>
+  <div class="muted">Viewable impressions: ad face ≥50% on screen, unoccluded, ≥1.5% of the viewport, for ≥1 continuous second. Refreshes every 5 s.</div>
+  <div id="err"></div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-imp">–</b><span>Total viewable impressions</span></div>
+    <div class="kpi"><b id="k-time">–</b><span>Total in-view time</span></div>
+    <div class="kpi"><b id="k-camp">–</b><span>Campaigns</span></div>
+    <div class="kpi"><b id="k-slots">–</b><span>Billboard slots in the map</span></div>
+  </div>
+  <div id="campaigns"></div>
+  <div class="muted" id="updated"></div>
+</main>
+<script>
+  const fmtTime = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' s' : s < 3600 ? (s / 60).toFixed(1) + ' min' : (s / 3600).toFixed(1) + ' h'; };
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const token = new URLSearchParams(location.search).get('token') || '';
+  async function refresh() {
+    try {
+      const r = await fetch('/api/sponsors/stats' + (token ? '?token=' + encodeURIComponent(token) : ''));
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      document.getElementById('err').textContent = '';
+      const totalImp = d.campaigns.reduce((a, c) => a + c.impressions, 0);
+      const totalMs = d.campaigns.reduce((a, c) => a + c.viewMs, 0);
+      document.getElementById('k-imp').textContent = totalImp.toLocaleString();
+      document.getElementById('k-time').textContent = fmtTime(totalMs);
+      document.getElementById('k-camp').textContent = d.campaigns.length;
+      document.getElementById('k-slots').textContent = d.slots.length;
+      document.getElementById('campaigns').innerHTML = d.campaigns.map((c) => {
+        const rows = Object.entries(c.slots).sort((a, b) => b[1].impressions - a[1].impressions);
+        const max = Math.max(1, ...rows.map(([, s]) => s.impressions));
+        return `<div class="card"><h2>${esc(c.advertiser)}</h2>
+          <div class="muted">${esc(c.id)} · ${c.impressions.toLocaleString()} impressions · ${fmtTime(c.viewMs)} in view
+          ${c.start || c.end ? ' · runs ' + esc(c.start || '…') + ' → ' + esc(c.end || '…') : ''}</div>
+          <table><thead><tr><th>Slot</th><th class="num">Impressions</th><th class="num">In-view time</th><th style="width:40%"></th></tr></thead>
+          <tbody>${rows.map(([id, s]) => `<tr><td>${esc(id)}</td><td class="num">${s.impressions.toLocaleString()}</td>
+            <td class="num">${fmtTime(s.viewMs)}</td><td><div class="bar" style="width:${(s.impressions / max) * 100}%"></div></td></tr>`).join('')
+            || '<tr><td colspan="4" class="muted">No impressions yet</td></tr>'}</tbody></table></div>`;
+      }).join('');
+      document.getElementById('updated').textContent = 'Updated ' + new Date(d.generatedAt).toLocaleTimeString();
+    } catch (e) {
+      document.getElementById('err').textContent = 'Could not load stats: ' + e.message;
+    }
+  }
+  refresh();
+  setInterval(refresh, 5000);
+</script>
+</body>
+</html>

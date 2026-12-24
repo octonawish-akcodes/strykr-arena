@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1630"/><stop offset="1" stop-color="#1d3f8a"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#g)"/>
+
+<rect x="60" y="60" width="1800" height="960" fill="none" stroke="#ffd400" stroke-width="10" stroke-dasharray="40 24"/>
+<polygon transform="translate(130,150) scale(1.6)" points="60,0 0,110 45,110 25,200 100,70 55,70 80,0" fill="#ffd400"/>
+<text x="960" y="430" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="190" fill="#ffffff" text-anchor="middle">YOUR BRAND</text>
+<text x="960" y="640" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="190" fill="#ffd400" text-anchor="middle">HERE</text>
+<text x="960" y="790" font-family="Helvetica, Arial, sans-serif" font-size="58" fill="#cfe8ff" text-anchor="middle">Sponsor STRYKR Arena · billboards across the whole city</text>
+<text x="960" y="900" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="56" fill="#29e3ff" text-anchor="middle">advertise@example.com</text>
+</svg>

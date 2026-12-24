@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe14a"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#g)"/>
+
+<polygon transform="translate(1480,200) scale(3.2)" points="60,0 0,110 45,110 25,200 100,70 55,70 80,0" fill="#111"/>
+<text x="120" y="380" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="230" fill="#111">STRYKR+</text>
+<text x="128" y="540" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="86" fill="#111">NO ADS. EVER.</text>
+<text x="128" y="680" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="60" fill="#3a2a00">Monthly drops · Private matches · Supporter badge</text>
+<rect x="128" y="780" width="620" height="140" rx="20" fill="#111"/>
+<text x="438" y="875" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="64" fill="#ffd400" text-anchor="middle">GO PREMIUM</text>
+</svg>
